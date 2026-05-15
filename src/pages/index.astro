@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Espresso Ideas MKT — Social Media · Consultoria · Sites & Apps</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --espresso: #1A0D00;
+    --caramelo: #C8922A;
+    --creme: #F0DEB0;
+    --offwhite: #F7F2E8;
+    --ouro: #B0956A;
+    --escuro2: #2E1A06;
+    --escuro3: #3D2510;
+    --texto: #1A0D00;
+    --muted: #7A5A30;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--offwhite);
+    color: var(--texto);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 5vw;
+    background: rgba(247,242,232,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200,146,42,0.15);
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 14px;
+    text-decoration: none;
+  }
+
+  .nav-grao {
+    width: 28px; height: 38px;
+  }
+
+  .nav-wordmark {
+    display: flex; flex-direction: column; line-height: 1;
+  }
+
+  .nav-wordmark span:first-child {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px; font-weight: 700;
+    color: var(--espresso);
+    letter-spacing: -0.3px;
+  }
+
+  .nav-wordmark span:last-child {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 9px; font-weight: 500;
+    color: var(--caramelo);
+    letter-spacing: 4px;
+    margin-top: 2px;
+  }
+
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px; font-weight: 400; color: var(--muted);
+    text-decoration: none; letter-spacing: 0.3px;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--espresso); }
+
+  .nav-cta {
+    background: var(--espresso); color: var(--creme) !important;
+    padding: 0.55rem 1.3rem; border-radius: 2px;
+    font-size: 12px !important; letter-spacing: 1px !important;
+    font-weight: 500 !important; text-transform: uppercase;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--escuro2) !important; color: var(--creme) !important; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6vw 4vw 6vw 7vw;
+    position: relative;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; letter-spacing: 3px; color: var(--caramelo);
+    text-transform: uppercase; font-weight: 500;
+    margin-bottom: 2rem;
+  }
+
+  .hero-badge::before {
+    content: ''; display: block;
+    width: 28px; height: 1px; background: var(--caramelo);
+  }
+
+  .hero-h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 5.5vw, 72px);
+    font-weight: 900;
+    line-height: 1.06;
+    letter-spacing: -1.5px;
+    color: var(--espresso);
+    margin-bottom: 1.8rem;
+  }
+
+  .hero-h1 em {
+    font-style: italic;
+    color: var(--caramelo);
+  }
+
+  .hero-sub {
+    font-size: 16px; line-height: 1.75;
+    color: var(--muted); max-width: 420px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  .hero-actions {
+    display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--espresso); color: var(--creme);
+    padding: 1rem 2rem; border-radius: 2px;
+    font-size: 13px; font-weight: 500; letter-spacing: 1.5px;
+    text-transform: uppercase; text-decoration: none;
+    border: none; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--escuro2); transform: translateY(-1px); }
+
+  .btn-ghost {
+    color: var(--espresso); font-size: 13px;
+    text-decoration: none; letter-spacing: 0.5px;
+    display: flex; align-items: center; gap: 8px;
+    border-bottom: 1px solid var(--caramelo);
+    padding-bottom: 2px;
+    transition: gap 0.2s;
+  }
+
+  .btn-ghost:hover { gap: 14px; }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(200,146,42,0.2);
+  }
+
+  .stat-item {}
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; font-weight: 700;
+    color: var(--espresso);
+  }
+
+  .stat-label {
+    font-size: 11px; color: var(--muted); letter-spacing: 1px;
+    margin-top: 2px;
+  }
+
+  .hero-right {
+    background: var(--espresso);
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* grain texture via SVG pattern */
+  .hero-right::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.5;
+  }
+
+  .hero-visual {
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    width: 100%; height: 100%;
+    padding: 4rem;
+  }
+
+  .hero-grao-grande {
+    opacity: 0;
+    animation: fadeUp 1s 0.3s forwards;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-style: italic;
+    color: var(--creme); text-align: center;
+    max-width: 280px; line-height: 1.6;
+    margin-top: 2.5rem;
+    opacity: 0; animation: fadeUp 1s 0.6s forwards;
+  }
+
+  .hero-quote span {
+    display: block; font-family: 'DM Sans', sans-serif;
+    font-size: 11px; font-style: normal;
+    color: var(--ouro); letter-spacing: 3px;
+    text-transform: uppercase; margin-top: 1rem;
+  }
+
+  /* decorative circles */
+  .deco-circle {
+    position: absolute; border-radius: 50%;
+    border: 1px solid rgba(200,146,42,0.12);
+    pointer-events: none;
+  }
+
+  /* ── SERVIÇOS ── */
+  #servicos {
+    padding: 8rem 7vw;
+    background: var(--offwhite);
+  }
+
+  .section-header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 4rem;
+  }
+
+  .section-eyebrow {
+    font-size: 11px; letter-spacing: 4px; color: var(--caramelo);
+    text-transform: uppercase; font-weight: 500;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 3.5vw, 48px);
+    font-weight: 700; line-height: 1.1;
+    letter-spacing: -0.8px;
+  }
+
+  .section-title em { font-style: italic; color: var(--caramelo); }
+
+  .section-desc {
+    font-size: 14px; color: var(--muted); max-width: 280px;
+    line-height: 1.7; text-align: right;
+  }
+
+  .servicos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(200,146,42,0.15);
+    border: 1px solid rgba(200,146,42,0.15);
+  }
+
+  .servico-card {
+    background: var(--offwhite);
+    padding: 3rem 2.5rem;
+    position: relative; overflow: hidden;
+    transition: background 0.3s;
+    cursor: default;
+  }
+
+  .servico-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 2px; background: var(--caramelo);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+
+  .servico-card:hover { background: #F0E8D4; }
+  .servico-card:hover::after { transform: scaleX(1); }
+
+  .servico-numero {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; color: var(--caramelo); letter-spacing: 2px;
+    margin-bottom: 2rem;
+  }
+
+  .servico-icon {
+    margin-bottom: 1.5rem;
+  }
+
+  .servico-nome {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px; font-weight: 700;
+    letter-spacing: -0.3px; margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .servico-desc {
+    font-size: 14px; color: var(--muted); line-height: 1.75;
+    margin-bottom: 2rem; font-weight: 300;
+  }
+
+  .servico-itens {
+    list-style: none; display: flex; flex-direction: column; gap: 0.5rem;
+  }
+
+  .servico-itens li {
+    font-size: 13px; color: var(--muted);
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  .servico-itens li::before {
+    content: ''; display: block;
+    width: 16px; height: 1px; background: var(--caramelo); flex-shrink: 0;
+  }
+
+  /* ── COMO FUNCIONA ── */
+  #processo {
+    padding: 8rem 7vw;
+    background: var(--espresso);
+    position: relative; overflow: hidden;
+  }
+
+  #processo .section-eyebrow { color: var(--ouro); }
+  #processo .section-title { color: var(--creme); }
+  #processo .section-desc { color: var(--ouro); }
+
+  .processo-steps {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0; margin-top: 4rem;
+    position: relative;
+  }
+
+  .processo-steps::before {
+    content: '';
+    position: absolute; top: 32px; left: 10%; right: 10%;
+    height: 1px; background: rgba(200,146,42,0.25);
+    z-index: 0;
+  }
+
+  .step {
+    padding: 0 1.5rem;
+    position: relative; z-index: 1;
+    text-align: center;
+  }
+
+  .step-num {
+    width: 64px; height: 64px; border-radius: 50%;
+    border: 1px solid rgba(200,146,42,0.4);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700; color: var(--caramelo);
+    background: var(--espresso);
+  }
+
+  .step-nome {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-weight: 700;
+    color: var(--creme); margin-bottom: 0.75rem;
+  }
+
+  .step-desc {
+    font-size: 13px; color: var(--ouro); line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ── DEPOIMENTO / MANIFESTO ── */
+  #manifesto {
+    padding: 8rem 7vw;
+    background: var(--creme);
+    display: grid; grid-template-columns: 1fr 2fr;
+    gap: 6rem; align-items: center;
+  }
+
+  .manifesto-left {}
+
+  .manifesto-right blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 700; line-height: 1.2;
+    letter-spacing: -0.5px;
+    color: var(--espresso);
+    border-left: 3px solid var(--caramelo);
+    padding-left: 2rem;
+  }
+
+  .manifesto-right blockquote em {
+    font-style: italic; color: var(--caramelo);
+  }
+
+  .manifesto-right p {
+    font-size: 15px; color: var(--muted);
+    line-height: 1.8; margin-top: 2rem; font-weight: 300;
+    max-width: 560px;
+  }
+
+  /* ── PORTFÓLIO / CASES ── */
+  #cases {
+    padding: 8rem 7vw;
+    background: var(--offwhite);
+  }
+
+  .cases-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 1px;
+    background: rgba(200,146,42,0.15);
+    margin-top: 4rem;
+  }
+
+  .case-card {
+    background: var(--offwhite);
+    padding: 3rem;
+    position: relative; overflow: hidden;
+  }
+
+  .case-card.destaque {
+    grid-row: 1 / 3;
+    background: var(--espresso);
+  }
+
+  .case-tag {
+    display: inline-block;
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--caramelo); font-weight: 500;
+    border: 1px solid rgba(200,146,42,0.3);
+    padding: 4px 12px; border-radius: 1px;
+    margin-bottom: 1.5rem;
+  }
+
+  .case-card.destaque .case-tag {
+    color: var(--ouro); border-color: rgba(176,149,106,0.3);
+  }
+
+  .case-nome {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px; font-weight: 700;
+    color: var(--espresso); margin-bottom: 0.75rem;
+    line-height: 1.2;
+  }
+
+  .case-card.destaque .case-nome { color: var(--creme); font-size: 32px; }
+
+  .case-desc {
+    font-size: 14px; color: var(--muted);
+    line-height: 1.7; font-weight: 300;
+  }
+
+  .case-card.destaque .case-desc { color: var(--ouro); }
+
+  .case-resultado {
+    display: flex; gap: 2rem; margin-top: 2rem;
+  }
+
+  .resultado-item .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px; font-weight: 700; color: var(--caramelo);
+  }
+
+  .resultado-item .label {
+    font-size: 11px; color: var(--ouro); letter-spacing: 1px;
+  }
+
+  /* ── CONTATO / CTA ── */
+  #contato {
+    padding: 8rem 7vw;
+    background: var(--espresso);
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+
+  #contato .section-eyebrow { color: var(--ouro); }
+
+  .contato-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 900; color: var(--creme);
+    letter-spacing: -1.5px; line-height: 1.05;
+    max-width: 700px; margin: 0 auto 1.5rem;
+  }
+
+  .contato-title em { font-style: italic; color: var(--caramelo); }
+
+  .contato-sub {
+    font-size: 16px; color: var(--ouro);
+    max-width: 480px; margin: 0 auto 3rem;
+    line-height: 1.7; font-weight: 300;
+  }
+
+  .contato-acoes {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+  }
+
+  .btn-caramelo {
+    background: var(--caramelo); color: var(--espresso);
+    padding: 1rem 2.5rem; border-radius: 2px;
+    font-size: 13px; font-weight: 500; letter-spacing: 1.5px;
+    text-transform: uppercase; text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+
+  .btn-caramelo:hover { background: var(--creme); transform: translateY(-1px); }
+
+  .btn-outline-light {
+    border: 1px solid rgba(240,222,176,0.3);
+    color: var(--creme); padding: 1rem 2rem;
+    border-radius: 2px;
+    font-size: 13px; font-weight: 400; letter-spacing: 1px;
+    text-decoration: none;
+    transition: border-color 0.2s, transform 0.15s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+
+  .btn-outline-light:hover {
+    border-color: var(--caramelo); transform: translateY(-1px);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--escuro2);
+    padding: 3rem 7vw;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px; font-weight: 700; color: var(--creme);
+  }
+
+  .footer-brand span {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px; letter-spacing: 3px;
+    color: var(--ouro); display: block; margin-top: 2px;
+  }
+
+  .footer-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+
+  .footer-links a {
+    font-size: 12px; color: var(--ouro); text-decoration: none;
+    letter-spacing: 0.5px; transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--creme); }
+
+  .footer-copy {
+    font-size: 11px; color: var(--escuro3);
+    letter-spacing: 0.5px;
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1; transform: translateY(0);
+  }
+
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    #hero { grid-template-columns: 1fr; }
+    .hero-right { min-height: 50vw; }
+    .hero-left { padding: 5rem 6vw 3rem; }
+    .servicos-grid { grid-template-columns: 1fr; }
+    .processo-steps { grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .processo-steps::before { display: none; }
+    #manifesto { grid-template-columns: 1fr; gap: 2rem; }
+    .section-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .section-desc { text-align: left; }
+    .cases-grid { grid-template-columns: 1fr; }
+    .case-card.destaque { grid-row: auto; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <svg class="nav-grao" viewBox="0 0 28 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="14" cy="19" rx="12" ry="17" stroke="#1A0D00" stroke-width="2"/>
+      <path d="M14 3 C9 8 9 14 14 19 C19 24 19 30 14 35" stroke="#1A0D00" stroke-width="2" stroke-linecap="round"/>
+      <path d="M16.5 3.8 C12 8.5 12 14.2 16.5 19 C21 23.8 21 29.5 16.5 34.2" stroke="#C8922A" stroke-width="0.8" stroke-linecap="round" stroke-dasharray="2,4"/>
+    </svg>
+    <div class="nav-wordmark">
+      <span>espresso ideas</span>
+      <span>MKT</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#processo">Como funciona</a></li>
+    <li><a href="#cases">Cases</a></li>
+    <li><a href="#contato" class="nav-cta">Fale comigo</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <p class="hero-badge">Social · Consultoria · Sites & Apps</p>
+    <h1 class="hero-h1">
+      Ideias que<br/>
+      <em>despertam.</em><br/>
+      Estratégias que<br/>
+      convertem.
+    </h1>
+    <p class="hero-sub">
+      Marketing digital com personalidade. Cuido da sua presença online de ponta a ponta — do conteúdo ao código.
+    </p>
+    <div class="hero-actions">
+      <a href="#contato" class="btn-primary">Tomar um espresso</a>
+      <a href="#servicos" class="btn-ghost">Ver serviços →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">+30</div>
+        <div class="stat-label">projetos entregues</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3</div>
+        <div class="stat-label">frentes de atuação</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">presença digital</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <!-- deco circles -->
+    <div class="deco-circle" style="width:600px;height:600px;top:50%;left:50%;transform:translate(-50%,-50%)"></div>
+    <div class="deco-circle" style="width:400px;height:400px;top:50%;left:50%;transform:translate(-50%,-50%)"></div>
+    <div class="deco-circle" style="width:200px;height:200px;top:50%;left:50%;transform:translate(-50%,-50%)"></div>
+
+    <div class="hero-visual">
+      <svg class="hero-grao-grande" width="140" height="192" viewBox="0 0 140 192" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="70" cy="96" rx="58" ry="88" stroke="#F0DEB0" stroke-width="2.5"/>
+        <path d="M70 10 C48 36 48 66 70 96 C92 126 92 156 70 182"
+              stroke="#F0DEB0" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M78 12 C57 37 57 67 78 96 C99 125 99 155 78 180"
+              stroke="#C8922A" stroke-width="1" stroke-linecap="round" stroke-dasharray="4,8"/>
+      </svg>
+      <p class="hero-quote">
+        "Concentrado como espresso. Eficiente como uma boa estratégia."
+        <span>espresso ideas mkt</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div class="section-header">
+    <div>
+      <p class="section-eyebrow reveal">O que faço</p>
+      <h2 class="section-title reveal reveal-delay-1">Três frentes,<br/><em>uma visão.</em></h2>
+    </div>
+    <p class="section-desc reveal reveal-delay-2">
+      Cada projeto recebe atenção personalizada. Sem fórmulas prontas, sem genérico.
+    </p>
+  </div>
+
+  <div class="servicos-grid">
+    <div class="servico-card reveal">
+      <p class="servico-numero">01 —</p>
+      <div class="servico-icon">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+          <rect x="4" y="8" width="32" height="24" rx="3" stroke="#C8922A" stroke-width="1.5"/>
+          <circle cx="20" cy="20" r="5" stroke="#C8922A" stroke-width="1.5"/>
+          <line x1="4" y1="14" x2="36" y2="14" stroke="#C8922A" stroke-width="1"/>
+        </svg>
+      </div>
+      <h3 class="servico-nome">Social<br/>Media</h3>
+      <p class="servico-desc">
+        Gestão completa das suas redes sociais com estratégia, criatividade e consistência.
+      </p>
+      <ul class="servico-itens">
+        <li>Criação de conteúdo</li>
+        <li>Planejamento editorial</li>
+        <li>Gestão de comunidade</li>
+        <li>Tráfego pago</li>
+        <li>Relatórios mensais</li>
+      </ul>
+    </div>
+
+    <div class="servico-card reveal reveal-delay-1">
+      <p class="servico-numero">02 —</p>
+      <div class="servico-icon">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="14" stroke="#C8922A" stroke-width="1.5"/>
+          <path d="M20 10 L23 17 L31 17 L25 22 L27 30 L20 25 L13 30 L15 22 L9 17 L17 17 Z"
+                stroke="#C8922A" stroke-width="1.2" fill="none"/>
+        </svg>
+      </div>
+      <h3 class="servico-nome">Consultoria<br/>Freelancer</h3>
+      <p class="servico-desc">
+        Diagnóstico real do seu negócio no digital e um plano de ação que você vai conseguir executar.
+      </p>
+      <ul class="servico-itens">
+        <li>Diagnóstico digital</li>
+        <li>Posicionamento de marca</li>
+        <li>Estratégia de crescimento</li>
+        <li>Funil de vendas</li>
+        <li>Mentoria contínua</li>
+      </ul>
+    </div>
+
+    <div class="servico-card reveal reveal-delay-2">
+      <p class="servico-numero">03 —</p>
+      <div class="servico-icon">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+          <rect x="6" y="6" width="28" height="20" rx="3" stroke="#C8922A" stroke-width="1.5"/>
+          <path d="M14 26 L12 34 M26 26 L28 34" stroke="#C8922A" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="10" y1="34" x2="30" y2="34" stroke="#C8922A" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M14 14 L18 18 L26 11" stroke="#C8922A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h3 class="servico-nome">Sites<br/>&amp; Apps</h3>
+      <p class="servico-desc">
+        Criação de sites profissionais e aplicativos que trabalham pelo seu negócio enquanto você descansa.
+      </p>
+      <ul class="servico-itens">
+        <li>Landing pages</li>
+        <li>Sites institucionais</li>
+        <li>Lojas virtuais</li>
+        <li>Apps mobile</li>
+        <li>Automações digitais</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESSO -->
+<section id="processo">
+  <div class="section-header">
+    <div>
+      <p class="section-eyebrow reveal">Como funciona</p>
+      <h2 class="section-title reveal reveal-delay-1">Do primeiro contato<br/><em>ao resultado.</em></h2>
+    </div>
+    <p class="section-desc reveal reveal-delay-2">
+      Um processo simples e transparente, sem surpresas no meio do caminho.
+    </p>
+  </div>
+
+  <div class="processo-steps">
+    <div class="step reveal">
+      <div class="step-num">1</div>
+      <h3 class="step-nome" style="color:var(--creme)">Conversa</h3>
+      <p class="step-desc">Entendo o seu negócio, objetivos e desafios. Sem formulários, sem burocracia.</p>
+    </div>
+    <div class="step reveal reveal-delay-1">
+      <div class="step-num">2</div>
+      <h3 class="step-nome" style="color:var(--creme)">Diagnóstico</h3>
+      <p class="step-desc">Analiso onde você está hoje e onde você quer chegar. Mapeio as oportunidades.</p>
+    </div>
+    <div class="step reveal reveal-delay-2">
+      <div class="step-num">3</div>
+      <h3 class="step-nome" style="color:var(--creme)">Estratégia</h3>
+      <p class="step-desc">Monte um plano realista e personalizado. Com prazo, entregas e indicadores.</p>
+    </div>
+    <div class="step reveal reveal-delay-3">
+      <div class="step-num">4</div>
+      <h3 class="step-nome" style="color:var(--creme)">Execução</h3>
+      <p class="step-desc">Coloco a mão na massa. Você acompanha tudo com transparência e relatórios claros.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<section id="manifesto">
+  <div class="manifesto-left reveal">
+    <p class="section-eyebrow" style="color:var(--caramelo)">Minha visão</p>
+    <svg width="60" height="82" viewBox="0 0 60 82" fill="none" style="margin-top:1.5rem">
+      <ellipse cx="30" cy="41" rx="25" ry="38" stroke="#1A0D00" stroke-width="2"/>
+      <path d="M30 5 C21 16 21 30 30 41 C39 52 39 66 30 77"
+            stroke="#1A0D00" stroke-width="2" stroke-linecap="round"/>
+      <path d="M33 5.8 C25 16.5 25 30.5 33 41 C41 51.5 41 65.5 33 76.2"
+            stroke="#C8922A" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="2.5,5"/>
+    </svg>
+  </div>
+  <div class="manifesto-right reveal reveal-delay-1">
+    <blockquote>
+      "Marketing bom não grita. Ele <em>conversa</em> — e faz a pessoa querer ouvir mais."
+    </blockquote>
+    <p>
+      Acredito que toda empresa tem uma história boa pra contar. Meu trabalho é descobrir essa história, traduzi-la em conteúdo e distribuí-la para as pessoas certas, no momento certo, no canal certo. Sem enrolação, sem jargão, sem genérico.
+    </p>
+  </div>
+</section>
+
+<!-- CASES -->
+<section id="cases">
+  <div class="section-header">
+    <div>
+      <p class="section-eyebrow reveal">Resultados reais</p>
+      <h2 class="section-title reveal reveal-delay-1">Cases que<br/><em>falam por si.</em></h2>
+    </div>
+    <p class="section-desc reveal reveal-delay-2">
+      Cada número representa uma estratégia executada com intenção.
+    </p>
+  </div>
+
+  <div class="cases-grid">
+    <div class="case-card destaque reveal">
+      <span class="case-tag">Consultoria + Social Media</span>
+      <h3 class="case-nome">Empresa local no digital</h3>
+      <p class="case-desc">
+        Diagnóstico completo, reposicionamento de marca e gestão das redes sociais por 6 meses. Resultado: presença digital do zero ao relevante.
+      </p>
+      <div class="case-resultado">
+        <div class="resultado-item">
+          <div class="num">+320%</div>
+          <div class="label">alcance orgânico</div>
+        </div>
+        <div class="resultado-item">
+          <div class="num">+180%</div>
+          <div class="label">seguidores</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card reveal reveal-delay-1">
+      <span class="case-tag">Site + SEO</span>
+      <h3 class="case-nome">Landing page que converte</h3>
+      <p class="case-desc">Site focado em captação de leads com copy estratégica e design limpo.</p>
+    </div>
+
+    <div class="case-card reveal reveal-delay-2">
+      <span class="case-tag">Tráfego pago</span>
+      <h3 class="case-nome">Campanhas com ROAS positivo</h3>
+      <p class="case-desc">Gestão de Meta Ads com otimização semanal e relatórios transparentes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="deco-circle" style="width:700px;height:700px;top:50%;left:50%;transform:translate(-50%,-50%);opacity:0.04"></div>
+  <p class="section-eyebrow reveal">Vamos conversar</p>
+  <h2 class="contato-title reveal reveal-delay-1">
+    Pronto pra tomar<br/>um <em>espresso</em> comigo?
+  </h2>
+  <p class="contato-sub reveal reveal-delay-2">
+    Me conta o que você precisa. A primeira conversa é por minha conta — sem compromisso, sem enrolação.
+  </p>
+  <div class="contato-acoes reveal reveal-delay-3">
+    <a href="https://wa.me/5531985978105?text=Oi!%20Vi%20seu%20site%20e%20quero%20conversar%20sobre%20marketing%20digital." class="btn-caramelo" target="_blank" rel="noopener noreferrer">
+      WhatsApp →
+    </a>
+    <a href="https://www.instagram.com/espresso.ideas.mkt/" class="btn-outline-light" target="_blank" rel="noopener noreferrer">
+      @espresso.ideas.mkt
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    espresso ideas
+    <span>MKT</span>
+  </div>
+  <ul class="footer-links">
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#processo">Processo</a></li>
+    <li><a href="#cases">Cases</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <p class="footer-copy">© 2026 Espresso Ideas MKT</p>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
